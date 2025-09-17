@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Image Gallery with Modal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js for modal toggle -->
+  <script src="//unpkg.com/alpinejs" defer></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+  <h1 class="text-3xl font-bold text-center mb-8">Image Gallery</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" x-data="{ selectedImage: null }">
+    
+    <!-- Gallery Item -->
+    <template x-for="i in 8" :key="i">
+      <div>
+        <img 
+          :src="`https://picsum.photos/seed/${i}/400/300`" 
+          alt="Gallery Image"
+          class="rounded-lg shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
+          @click="selectedImage = `https://picsum.photos/seed/${i}/800/600`">
+      </div>
+    </template>
+
+    <!-- Modal -->
+    <div 
+      class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
+      x-show="selectedImage"
+      x-transition
+    >
+      <div class="relative">
+        <button 
+          class="absolute -top-4 -right-4 bg-white rounded-full p-2 shadow hover:bg-gray-200"
+          @click="selectedImage = null">
+          ✕
+        </button>
+        <img :src="selectedImage" alt="Preview" class="rounded-lg max-h-[80vh] max-w-[90vw] shadow-lg">
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
